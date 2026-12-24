@@ -4,7 +4,7 @@ Tags: garage door, education, interactive, science, gutenberg
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 
 Interactive educational presentations about garage door science. Six Gutenberg blocks for embedding on any WordPress page or post.
@@ -66,6 +66,9 @@ Yes. Use any of the shortcodes in any page builder that supports shortcodes.
 Yes. The plugin checks GitHub Releases for new versions and supports one-click updates from wp-admin.
 
 == Changelog ==
+
+= 1.0.2 =
+* Springs page: only figures with a source, plain words for the risks, and it fits a phone.
 
 = 1.0.0 =
 * Initial release with six interactive presentations
