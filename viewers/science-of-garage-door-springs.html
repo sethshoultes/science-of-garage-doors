@@ -17,7 +17,7 @@
     --accent: #f59e0b;
     --accent2: #3b82f6;
     --text: #e8e8f0;
-    --text-dim: #8888a0;
+    --text-dim: #a8a8bd;
     --text-bright: #ffffff;
     --border: #2a2b38;
   }
@@ -100,7 +100,7 @@
     color: var(--text-dim);
     max-width: 520px;
     margin-top: 1.5rem;
-    font-weight: 300;
+    font-weight: 400;
     animation: fadeIn 1s ease 0.4s both;
   }
 
@@ -177,7 +177,7 @@
     font-size: 1.05rem;
     color: var(--text-dim);
     max-width: 650px;
-    font-weight: 300;
+    font-weight: 400;
   }
 
   /* === STATS GRID === */
@@ -238,11 +238,11 @@
   }
 
   .stat-desc {
-    font-size: 0.8rem;
+    font-size: 1rem;
     color: var(--text-dim);
     margin-top: 0.4rem;
-    font-weight: 300;
-    opacity: 0.7;
+    font-weight: 400;
+    opacity: 1;
   }
 
   /* === ENERGY COMPARISON === */
@@ -363,9 +363,9 @@
   }
 
   .anatomy-text span {
-    font-size: 0.85rem;
+    font-size: 1rem;
     color: var(--text-dim);
-    font-weight: 300;
+    font-weight: 400;
   }
 
   /* === DANGER ZONE === */
@@ -389,7 +389,7 @@
 
   .danger-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     gap: 1.5rem;
     margin-top: 2rem;
   }
@@ -420,9 +420,9 @@
   }
 
   .danger-card p {
-    font-size: 0.85rem;
+    font-size: 1rem;
     color: var(--text-dim);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.5;
   }
 
@@ -464,7 +464,7 @@
     width: 200px;
     height: 6px;
     border-radius: 3px;
-    background: var(--surface2);
+    background: #6b6b85;
     outline: none;
   }
 
@@ -500,7 +500,7 @@
   }
 
   .readout-label {
-    font-size: 0.7rem;
+    font-size: 0.85rem;
     color: var(--text-dim);
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -540,7 +540,7 @@
 
   .footer-cta p {
     color: var(--text-dim);
-    font-weight: 300;
+    font-weight: 400;
     font-size: 1.05rem;
     margin-bottom: 1.5rem;
   }
@@ -611,7 +611,12 @@
     height: 3px;
     background: linear-gradient(90deg, var(--danger), var(--accent));
     border-radius: 2px;
-    margin: 4rem auto;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .sim-controls { width: 100%; flex-direction: column; align-items: stretch; }
+    .sim-slider { width: 100%; }
   }
 </style>
 </head>
@@ -630,10 +635,10 @@
     <rect x="45" y="40" width="30" height="40" rx="4" fill="#333" stroke="#555" stroke-width="1.5"/>
     <rect x="625" y="40" width="30" height="40" rx="4" fill="#333" stroke="#555" stroke-width="1.5"/>
     <!-- Coil path -->
-    <path class="spring-coil" style="stroke-dasharray: 1000;"
+    <path class="spring-coil" pathLength="1000" style="stroke-dasharray: 1000;"
       d="M95,60 C100,20 110,20 115,60 C120,100 130,100 135,60 C140,20 150,20 155,60 C160,100 170,100 175,60 C180,20 190,20 195,60 C200,100 210,100 215,60 C220,20 230,20 235,60 C240,100 250,100 255,60 C260,20 270,20 275,60 C280,100 290,100 295,60 C300,20 310,20 315,60 C320,100 330,100 335,60 C340,20 350,20 355,60 C360,100 370,100 375,60 C380,20 390,20 395,60 C400,100 410,100 415,60 C420,20 430,20 435,60 C440,100 450,100 455,60 C460,20 470,20 475,60 C480,100 490,100 495,60 C500,20 510,20 515,60 C520,100 530,100 535,60 C540,20 550,20 555,60 C560,100 570,100 575,60 C580,20 590,20 595,60 C600,100 610,100 615,60"/>
     <!-- Glow -->
-    <path class="spring-coil" style="stroke-dasharray: 1000; stroke: rgba(255,68,0,0.15); stroke-width: 12; filter: blur(4px);"
+    <path class="spring-coil" pathLength="1000" style="stroke-dasharray: 1000; stroke: rgba(255,68,0,0.15); stroke-width: 12; filter: blur(4px);"
       d="M95,60 C100,20 110,20 115,60 C120,100 130,100 135,60 C140,20 150,20 155,60 C160,100 170,100 175,60 C180,20 190,20 195,60 C200,100 210,100 215,60 C220,20 230,20 235,60 C240,100 250,100 255,60 C260,20 270,20 275,60 C280,100 290,100 295,60 C300,20 310,20 315,60 C320,100 330,100 335,60 C340,20 350,20 355,60 C360,100 370,100 375,60 C380,20 390,20 395,60 C400,100 410,100 415,60 C420,20 430,20 435,60 C440,100 450,100 455,60 C460,20 470,20 475,60 C480,100 490,100 495,60 C500,20 510,20 515,60 C520,100 530,100 535,60 C540,20 550,20 555,60 C560,100 570,100 575,60 C580,20 590,20 595,60 C600,100 610,100 615,60"/>
   </svg>
 
@@ -657,10 +662,9 @@
 
   <div class="anatomy fade-up">
     <div class="anatomy-visual">
-      <svg viewBox="0 0 320 280" width="320" height="280" xmlns="http://www.w3.org/2000/svg">
+      <svg role="img" aria-label="A garage door with its spring, shaft, cable drums, brackets and cables, numbered as in the list" viewBox="0 0 320 280" width="320" height="280" xmlns="http://www.w3.org/2000/svg">
         <!-- Wall / header -->
         <rect x="20" y="10" width="280" height="20" rx="3" fill="#443322" stroke="#665544" stroke-width="1"/>
-        <text x="160" y="24" text-anchor="middle" fill="#998877" font-size="10" font-family="JetBrains Mono, monospace">HEADER WALL</text>
 
         <!-- Shaft -->
         <line x1="40" y1="60" x2="280" y2="60" stroke="#666" stroke-width="4" stroke-linecap="round"/>
@@ -686,18 +690,15 @@
         <rect x="60" y="180" width="200" height="35" rx="2" fill="#bba" stroke="#998" stroke-width="1"/>
         <rect x="60" y="220" width="200" height="35" rx="2" fill="#bba" stroke="#998" stroke-width="1"/>
 
-        <!-- Labels with leader lines -->
-        <line x1="160" y1="42" x2="160" y2="15" stroke="#00e87b" stroke-width="0.8" stroke-dasharray="2 2"/>
-        <text x="160" y="43" text-anchor="middle" fill="#00e87b" font-size="8" font-family="JetBrains Mono, monospace">TORSION SPRING</text>
-
-        <text x="55" y="90" text-anchor="middle" fill="#f59e0b" font-size="7" font-family="JetBrains Mono, monospace">CABLE DRUM</text>
-        <text x="268" y="90" text-anchor="middle" fill="#f59e0b" font-size="7" font-family="JetBrains Mono, monospace">CABLE DRUM</text>
-
-        <text x="30" y="160" fill="#f59e0b" font-size="7" font-family="JetBrains Mono, monospace" writing-mode="vertical-rl" text-orientation="mixed" transform="rotate(180,30,160)">CABLE</text>
+        <!-- The list's numbers, on the parts -->
+        <text x="157" y="97" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">01</text>
+        <text x="301" y="65" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">02</text>
+        <text x="25" y="50" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">03</text>
+        <text x="250" y="42" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">04</text>
+        <text x="297" y="165" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">05</text>
 
         <!-- Force arrow -->
         <path d="M160,260 L160,270 L150,265 M160,270 L170,265" stroke="#ff2a2a" stroke-width="1.5" fill="none"/>
-        <text x="160" y="278" text-anchor="middle" fill="#ff2a2a" font-size="7" font-family="JetBrains Mono, monospace">DOOR WEIGHT</text>
       </svg>
     </div>
 
@@ -751,7 +752,7 @@
     <p class="section-body">The more often you use the door, the sooner its spring wears out.</p>
   </div>
 
-  <div class="stats-grid fade-up">
+  <div class="stats-grid fade-up" style="max-width: 650px;">
     <div class="stat-card">
       <div class="stat-value">10,000<span class="unit">cycles</span></div>
       <div class="stat-label">What Most Springs Are Designed For</div>
@@ -810,7 +811,7 @@
 
   <div class="danger-zone fade-up">
     <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--danger); margin-bottom: 0.5rem;">What Can Go Wrong</h3>
-    <p style="color: var(--text-dim); font-size: 0.9rem; font-weight: 300;">Every one of these is a reason to leave the spring to a trained technician.</p>
+    <p style="color: var(--text-dim); font-size: 1rem; font-weight: 400;">Every one of these is a reason to leave the spring to a trained technician.</p>
 
     <div class="danger-grid">
       <div class="danger-card">
@@ -876,7 +877,7 @@
     else if (t < 0.5) { danger = 'RISING'; dangerColor = 'var(--accent)'; }
     else if (t < 0.75) { danger = 'HIGH'; dangerColor = '#ff8800'; }
     else if (t < 0.95) { danger = 'VERY HIGH'; dangerColor = 'var(--danger)'; }
-    else { danger = 'FULLY WOUND'; dangerColor = '#ff0040'; }
+    else { danger = 'HIGHEST'; dangerColor = '#ff0040'; }
     readDanger.textContent = danger;
     readDanger.style.color = dangerColor;
 
