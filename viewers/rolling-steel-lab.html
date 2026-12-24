@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rolling Steel Doors Lab — Garage Door Science</title>
+<title>Rolling Steel Doors Lab | Garage Door Science</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Source+Sans+Pro:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -11,7 +11,7 @@
 --bg:#08090c;--surface:#11131a;--surface2:#181b24;--border:#252833;
 --accent:#f97316;--accent2:#fb923c;--accentDim:#7c2d12;
 --steel:#94a3b8;--steelBright:#cbd5e1;
---text:#e2e4ea;--text2:#8a8fa0;--text3:#555a6d;
+--text:#e2e4ea;--text2:#a9aebd;--text3:#a9aebd;
 --danger:#ef4444;--success:#22c55e;--warn:#f59e0b;
 }
 body{background:var(--bg);color:var(--text);font-family:'Source Sans Pro',sans-serif;line-height:1.65;overflow-x:hidden}
@@ -22,27 +22,31 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans Pro',sans-s
 .hero h1{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(2rem,5.5vw,4.2rem);text-transform:uppercase;letter-spacing:.06em;line-height:1.1;margin-bottom:.4rem}
 .hero h1 .steel{color:var(--steel)}
 .hero h1 .orange{color:var(--accent)}
-.hero .sub{font-family:'JetBrains Mono',monospace;font-size:clamp(.65rem,1.2vw,.85rem);color:var(--text2);letter-spacing:.18em;text-transform:uppercase}
+.hero .sub{font-family:'JetBrains Mono',monospace;font-size:.9rem;color:var(--text2);letter-spacing:.18em;text-transform:uppercase}
 .hero .stat-row{display:flex;gap:2rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap}
 .hero .stat{text-align:center}
 .hero .stat-num{font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700;color:var(--accent)}
-.hero .stat-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--text2);letter-spacing:.12em;text-transform:uppercase}
+.hero .stat-label{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--text2);letter-spacing:.06em;text-transform:uppercase}
+.hero .src{max-width:640px;margin:1.2rem auto 0}
+.src{display:block;margin-top:.6rem;font-size:.9rem;color:var(--text2)}
+.src a,.comparison-table a{color:var(--accent2)}
+.model-note{color:var(--text2);font-size:1rem;max-width:750px;margin:0 0 1rem}
 
 .nav{position:sticky;top:0;z-index:100;background:rgba(8,9,12,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);overflow-x:auto;white-space:nowrap}
 .nav-inner{display:flex;max-width:1300px;margin:0 auto}
-.nav a{display:inline-block;padding:.8rem 1.1rem;color:var(--text2);text-decoration:none;font-family:'Oswald',sans-serif;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid transparent;transition:all .3s}
+.nav a{display:inline-block;padding:.8rem 1.1rem;color:var(--text2);text-decoration:none;font-family:'Oswald',sans-serif;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid transparent;transition:all .3s}
 .nav a:hover,.nav a.active{color:var(--accent);border-bottom-color:var(--accent)}
 
 .section{max-width:1300px;margin:0 auto;padding:4rem 2rem;opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
 .section.visible{opacity:1;transform:translateY(0)}
-.section-tag{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.35rem}
+.section-tag{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.35rem}
 .section-title{font-family:'Oswald',sans-serif;font-size:clamp(1.5rem,3.5vw,2.6rem);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem}
 .section-desc{color:var(--text2);font-size:1rem;max-width:750px;margin-bottom:2rem}
 
 .canvas-wrap{position:relative;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:1.5rem}
 .canvas-wrap canvas{width:100%!important;height:100%!important;display:block}
 
-.ctrl-btn{background:rgba(8,9,12,.88);border:1px solid var(--border);color:var(--text);padding:.4rem .75rem;border-radius:4px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.04em;transition:all .2s;white-space:nowrap;-webkit-appearance:none;appearance:none;line-height:1.4}
+.ctrl-btn{background:rgba(8,9,12,.88);border:1px solid var(--border);color:var(--text);padding:.4rem .75rem;border-radius:4px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.85rem;letter-spacing:.02em;transition:all .2s;white-space:nowrap;-webkit-appearance:none;appearance:none;line-height:1.4}
 .ctrl-btn:hover{border-color:var(--accent);color:var(--accent)}
 .ctrl-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 
@@ -50,34 +54,36 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans Pro',sans-s
 .info-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.2rem;transition:border-color .3s}
 .info-card:hover{border-color:var(--accent)}
 .info-card h3{font-family:'Oswald',sans-serif;font-size:.95rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:.5rem}
-.info-card p{color:var(--text2);font-size:.88rem;line-height:1.55}
+.info-card p{color:var(--text2);font-size:1rem;line-height:1.55}
 
 .readout{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.2rem 0}
 .readout-item{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:.7rem .9rem;min-width:110px;flex:1}
-.readout-label{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--text2);text-transform:uppercase;letter-spacing:.12em}
+.readout-label{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--text2);text-transform:uppercase;letter-spacing:.06em}
 .readout-value{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:600;margin-top:.15rem}
-.readout-unit{font-size:.65rem;color:var(--text2);font-weight:400}
+.readout-unit{font-size:.85rem;color:var(--text2);font-weight:400}
 
 .callout{background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.18);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:1.2rem;margin:1.5rem 0}
 .callout h4{font-family:'Oswald',sans-serif;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem;font-size:.9rem}
-.callout p{color:var(--text2);font-size:.85rem}
+.callout p{color:var(--text2);font-size:1rem}
 
 .warning-box{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.18);border-left:4px solid var(--danger);border-radius:0 8px 8px 0;padding:1.2rem;margin:1.5rem 0}
 .warning-box h4{font-family:'Oswald',sans-serif;color:var(--danger);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem;font-size:.9rem}
-.warning-box p{color:var(--text2);font-size:.85rem}
+.warning-box p{color:var(--text2);font-size:1rem}
 
-.comparison-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.85rem}
-.comparison-table th{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);padding:.8rem;text-align:left;border-bottom:2px solid var(--border);font-size:.8rem}
+.comparison-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:1rem}
+.comparison-table th{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);padding:.8rem;text-align:left;border-bottom:2px solid var(--border);font-size:.95rem}
 .comparison-table td{padding:.65rem .8rem;border-bottom:1px solid var(--border);color:var(--text2)}
 .comparison-table tr:hover td{background:var(--surface)}
-.comparison-table .good{color:var(--success)}
-.comparison-table .mid{color:var(--warn)}
-.comparison-table .poor{color:var(--danger)}
 
 .divider{height:1px;background:var(--border);margin:0}
-.footer{text-align:center;padding:2.5rem 2rem;color:var(--text3);font-size:.75rem;border-top:1px solid var(--border)}
+.footer{text-align:center;padding:2.5rem 2rem;color:var(--text3);font-size:.9rem;border-top:1px solid var(--border)}
 
-@media(max-width:768px){.section{padding:2.5rem 1rem}.info-grid{grid-template-columns:1fr}.readout-item{min-width:90px}.comparison-table{font-size:.75rem}}
+@media(max-width:768px){.section{padding:2.5rem 1rem}.info-grid{grid-template-columns:minmax(0,1fr)}.readout-item{min-width:120px}
+.nav{position:static;overflow-x:visible;white-space:normal}.nav-inner{flex-wrap:wrap}
+.comparison-table,.comparison-table tbody,.comparison-table tr,.comparison-table td{display:block}
+.comparison-table thead{display:none}.comparison-table tr{border-bottom:1px solid var(--border);padding:.8rem 0}
+.comparison-table td{border:0;padding:.25rem 0}.comparison-table td:first-child{color:var(--accent);font-weight:600}
+.comparison-table td[data-t]::before{content:attr(data-t) ": ";color:var(--text);font-weight:600}}
 </style>
 </head>
 <body>
@@ -88,10 +94,11 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans Pro',sans-s
 <h1><span class="steel">Rolling Steel</span> <span class="orange">Doors</span> Lab</h1>
 <div class="sub">Coiling Mechanics · Slat Construction · Fire Rating · Applications</div>
 <div class="stat-row">
-<div class="stat"><div class="stat-num">40'×30'</div><div class="stat-label">Max Opening Size</div></div>
-<div class="stat"><div class="stat-num">500K+</div><div class="stat-label">Cycle Life (High-Perf)</div></div>
-<div class="stat"><div class="stat-num">4 hr</div><div class="stat-label">Max Fire Rating</div></div>
+<div class="stat"><div class="stat-num">60+ ft</div><div class="stat-label">Widest or tallest made</div></div>
+<div class="stat"><div class="stat-num">1,000,000</div><div class="stat-label">Cycles, one fast model</div></div>
+<div class="stat"><div class="stat-num">4 hr</div><div class="stat-label">Longest fire rating</div></div>
 </div>
+<p class="src">One cycle is the door opening and closing once. Sources: <a href="https://www.dasma.com/wp-content/uploads/2023/04/TDS2501.pdf" target="_blank" rel="noopener">DASMA data sheet 2501</a> for size and fire rating, <a href="https://www.cooksondoor.com/product/products/high-performance-doors" target="_blank" rel="noopener">Cookson high-performance doors</a> for cycles (its Extreme 1024 model).</p>
 </div>
 </div>
 
@@ -109,7 +116,7 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans Pro',sans-s
 <div class="section" id="anatomy">
 <div class="section-tag">01 / Components</div>
 <div class="section-title">Rolling Door Anatomy</div>
-<div class="section-desc">A rolling steel door is fundamentally different from a sectional garage door. Instead of hinged panels riding on tracks, it uses interlocking steel slats that coil around a barrel above the opening — like a giant steel window shade.</div>
+<div class="section-desc">A rolling steel door works differently from a sectional garage door. Instead of hinged panels riding on tracks, it has interlocking steel slats that coil around a barrel above the opening, like a big steel window shade.</div>
 
 <div class="canvas-wrap" style="height:520px">
 <canvas id="anatomyCanvas"></canvas>
@@ -121,12 +128,12 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans Pro',sans-s
 </div>
 
 <div class="info-grid">
-<div class="info-card"><h3>Curtain (Slats)</h3><p>The visible "door" — interlocking roll-formed steel slats that create a continuous curtain. Each slat hooks into the one above via a curved interlocking profile. Slats are typically 2-3 inches tall and available in 18-26 gauge galvanized steel, stainless steel, or aluminum. End locks at each slat end prevent lateral separation and add wind resistance.</p></div>
-<div class="info-card"><h3>Barrel (Pipe Shaft)</h3><p>A steel pipe at the top of the opening around which the curtain coils. The barrel houses the torsion spring that counterbalances the curtain's weight. The barrel is supported by bracket plates on each side and concealed by a hood. Barrel diameter depends on door size — larger doors need larger barrels to accommodate the coiled curtain.</p></div>
-<div class="info-card"><h3>Guides</h3><p>Vertical steel channels on each side of the opening that the curtain rides in. Guides keep the curtain aligned and prevent it from swaying. They're typically L-shaped or U-shaped channels bolted to the wall or jamb. The gap between the guide and the slat edge is tight enough to prevent prying but loose enough for smooth operation.</p></div>
-<div class="info-card"><h3>Bottom Bar</h3><p>A heavy steel angle or channel at the bottom of the curtain. It adds rigidity, prevents the curtain from over-traveling, and typically holds the astragal (rubber seal) that seals against the floor. On motorized doors, the bottom bar may include a sensing edge that triggers auto-reverse on contact with an obstruction.</p></div>
-<div class="info-card"><h3>Hood</h3><p>A non-structural sheet metal cover that conceals and protects the barrel, coiled curtain, and spring mechanism. Hoods can be round, flat, or custom-shaped. On exterior installations, the hood prevents weather from degrading the spring and curtain coil. Required by OSHA and UL 325 on power-operated doors to prevent contact with moving parts.</p></div>
-<div class="info-card"><h3>Counterbalance Spring</h3><p>A torsion spring inside the barrel that stores energy as the door closes and releases it to assist opening. Computer-matched to the curtain weight for smooth operation. Spring types include helical torsion (standard), oil-tempered (high-cycle), and motor-driven (springless). High-cycle springs rated for 100,000+ cycles are available for heavy-use applications.</p></div>
+<div class="info-card"><h3>Curtain (Slats)</h3><p>The part you see. Each slat hooks into the one above it to make one continuous curtain. Slats come in steel, stainless steel and aluminum. Endlocks on the slat ends stop them from sliding sideways.<span class="src">Source: <a href="https://www.dasma.com/wp-content/uploads/2023/04/TDS2501.pdf" target="_blank" rel="noopener">DASMA data sheet 2501</a>, <a href="https://www.dasma.com/wp-content/uploads/pubs/TechDataSheets/RollingDoor/TDS277.pdf" target="_blank" rel="noopener">DASMA data sheet 277</a>.</span></p></div>
+<div class="info-card"><h3>Barrel</h3><p>The round member across the top of the opening. It holds up the curtain, and the counterbalance springs sit inside it. Bracket plates at each end hold the barrel up.<span class="src">Source: <a href="https://www.dasma.com/wp-content/uploads/pubs/TechDataSheets/RollingDoor/TDS277.pdf" target="_blank" rel="noopener">DASMA data sheet 277</a>.</span></p></div>
+<div class="info-card"><h3>Guides</h3><p>The upright channels on each side of the opening. They hold the edges of the curtain as it travels and close the gap between the curtain and the wall.<span class="src">Source: <a href="https://www.dasma.com/wp-content/uploads/pubs/TechDataSheets/RollingDoor/TDS277.pdf" target="_blank" rel="noopener">DASMA data sheet 277</a>.</span></p></div>
+<div class="info-card"><h3>Bottom Bar</h3><p>The bar that stiffens the bottom of the curtain. A flexible seal under it, called an astragal, presses against the floor. Some motorized doors also have a sensing edge here that stops or reverses the door when it touches something.<span class="src">Source: <a href="https://www.dasma.com/wp-content/uploads/pubs/TechDataSheets/RollingDoor/TDS277.pdf" target="_blank" rel="noopener">DASMA data sheet 277</a>.</span></p></div>
+<div class="info-card"><h3>Hood</h3><p>The housing across the top of the opening. It covers the barrel, the springs and the coiled curtain.<span class="src">Source: <a href="https://www.dasma.com/wp-content/uploads/pubs/TechDataSheets/RollingDoor/TDS277.pdf" target="_blank" rel="noopener">DASMA data sheet 277</a>.</span></p></div>
+<div class="info-card"><h3>Counterbalance Spring</h3><p>Torsion springs inside the barrel balance the weight of the hanging curtain, so the door takes less effort to lift. Cookson says its rolling doors are designed for up to 50,000 open and close cycles.<span class="src">Source: <a href="https://www.dasma.com/wp-content/uploads/pubs/TechDataSheets/RollingDoor/TDS277.pdf" target="_blank" rel="noopener">DASMA data sheet 277</a>, <a href="https://www.cooksondoor.com/product/products/rolling-doors" target="_blank" rel="noopener">Cookson rolling doors</a>.</span></p></div>
 </div>
 </div>
 <div class="divider"></div>
@@ -135,7 +142,7 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans Pro',sans-s
 <div class="section" id="coiling">
 <div class="section-tag">02 / How It Works</div>
 <div class="section-title">Coiling Mechanism</div>
-<div class="section-desc">Watch how the curtain rolls up and down. The spring-loaded barrel does the heavy lifting — as the door closes, it winds the spring, storing energy. When opening, the spring releases that energy, assisting the motor or manual lift.</div>
+<div class="section-desc">Watch the curtain roll up and down. As the door closes, it winds the spring inside the barrel. As the door opens, the spring unwinds and helps lift the curtain.</div>
 
 <div class="canvas-wrap" style="height:500px">
 <canvas id="coilingCanvas"></canvas>
@@ -146,16 +153,17 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans Pro',sans-s
 <button class="ctrl-btn" onclick="coilStop()">Stop</button>
 </div>
 
+<p class="model-note">This is a drawing of an example door. The readouts follow the drawing. They aren't measurements of a real one.</p>
 <div class="readout">
-<div class="readout-item"><div class="readout-label">Door Position</div><div class="readout-value" id="coilPos">Closed<span class="readout-unit"> (100%)</span></div></div>
-<div class="readout-item"><div class="readout-label">Spring Tension</div><div class="readout-value" id="coilSpring" style="color:var(--accent)">Maximum</div></div>
-<div class="readout-item"><div class="readout-label">Coil Wraps</div><div class="readout-value" id="coilWraps">0</div></div>
-<div class="readout-item"><div class="readout-label">Operation</div><div class="readout-value" id="coilOp">IDLE</div></div>
+<div class="readout-item"><div class="readout-label">Door Position</div><div class="readout-value" id="coilPos">Closed<span class="readout-unit"> (0% open)</span></div></div>
+<div class="readout-item"><div class="readout-label">Spring Tension</div><div class="readout-value" id="coilSpring" style="color:var(--danger)">High</div></div>
+<div class="readout-item"><div class="readout-label">Operation</div><div class="readout-value" id="coilOp">Stopped</div></div>
 </div>
+<p class="model-note">A spring can still hold force when the door is open. Leave it to a technician.</p>
 
 <div class="callout">
-<h4>⚡ Spring Energy</h4>
-<p>The counterbalance spring is under maximum tension when the door is fully closed and minimum tension when fully open. This is the opposite of a sectional door's torsion spring, which is at max tension when the door is closed but for a different reason — the rolling door's spring must help lift the full weight of the curtain from closed position. A 20-foot-wide rolling steel service door curtain can weigh 800+ pounds.</p>
+<h4>⚡ Spring Tension</h4>
+<p>The spring holds the most tension when the door is closed, because that's when the most curtain is hanging. The pull eases as the curtain rolls up. The balance isn't perfect all the way: a rolling door is usually a little out of balance for part of its travel, and that's normal. A spring under tension is a job for a trained technician.<span class="src">Source: <a href="https://www.dasma.com/wp-content/uploads/2021/12/TDS272.pdf" target="_blank" rel="noopener">DASMA data sheet 272</a>.</span></p>
 </div>
 </div>
 <div class="divider"></div>
@@ -164,7 +172,7 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans Pro',sans-s
 <div class="section" id="slat-types">
 <div class="section-tag">03 / Construction</div>
 <div class="section-title">Slat Profiles & Types</div>
-<div class="section-desc">The slat profile determines the door's strength, insulation, and appearance. Different applications call for different slat designs — from solid security to perforated ventilation to insulated climate control.</div>
+<div class="section-desc">The shape of the slat changes how the door looks, how well it insulates, and how much air and light it lets through. Pick a type to see it.</div>
 
 <div class="canvas-wrap" style="height:420px">
 <canvas id="slatCanvas"></canvas>
@@ -176,13 +184,15 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans Pro',sans-s
 <button class="ctrl-btn" onclick="setSlatType(3)">Perforated</button>
 <button class="ctrl-btn" onclick="setSlatType(4)">Grille (Rods/Links)</button>
 </div>
+<p class="model-note" id="slatDesc"></p>
 
 <div class="readout">
 <div class="readout-item"><div class="readout-label">Profile</div><div class="readout-value" id="slatProfile">Flat Slat</div></div>
-<div class="readout-item"><div class="readout-label">R-Value</div><div class="readout-value" id="slatR">R-0</div></div>
-<div class="readout-item"><div class="readout-label">Wind Rating</div><div class="readout-value" id="slatWind">Standard</div></div>
-<div class="readout-item"><div class="readout-label">Visibility</div><div class="readout-value" id="slatVis">None</div></div>
+<div class="readout-item"><div class="readout-label">Insulation</div><div class="readout-value" id="slatR">None</div></div>
+<div class="readout-item"><div class="readout-label">Airflow</div><div class="readout-value" id="slatAir">None</div></div>
+<div class="readout-item"><div class="readout-label">See Through It</div><div class="readout-value" id="slatVis">No</div></div>
 </div>
+<p class="src">Sources: <a href="https://www.cooksondoor.com/product/products/insulated-doors" target="_blank" rel="noopener">Cookson insulated doors</a>, <a href="https://www.cooksondoor.com/product/products/counter-shutters" target="_blank" rel="noopener">Cookson counter doors</a> (perforated slats), <a href="https://www.clopaydoor.com/commercial-door-products/commercial-grilles" target="_blank" rel="noopener">Clopay rolling grilles</a>. Rolling doors of any size can be designed for the wind loads in the building code, so ask for the wind rating of the exact door: <a href="https://www.dasma.com/wp-content/uploads/2023/04/TDS2501.pdf" target="_blank" rel="noopener">DASMA data sheet 2501</a>.</p>
 </div>
 <div class="divider"></div>
 
@@ -190,29 +200,26 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans Pro',sans-s
 <div class="section" id="vs-sectional">
 <div class="section-tag">04 / Comparison</div>
 <div class="section-title">Rolling Steel vs Sectional Doors</div>
-<div class="section-desc">These are fundamentally different door systems. Each has clear advantages depending on the application. Understanding the trade-offs helps specify the right door for the job.</div>
+<div class="section-desc">These two doors work in different ways, and each suits different jobs. Here is what we can back up about each one.</div>
 
 <table class="comparison-table">
 <thead><tr><th>Feature</th><th>Rolling Steel</th><th>Sectional</th></tr></thead>
 <tbody>
-<tr><td>Opening Size</td><td class="good">Up to 40'W × 30'H</td><td>Up to ~24'W × 18'H</td></tr>
-<tr><td>Ceiling Space</td><td class="good">Minimal — coils above opening</td><td class="poor">Requires full backroom depth</td></tr>
-<tr><td>Security</td><td class="good">Interlocking steel slats</td><td>Moderate — panels can be pried</td></tr>
-<tr><td>Insulation (max)</td><td>R-10 (foam-filled slats)</td><td class="good">R-18 (polyurethane injected)</td></tr>
-<tr><td>Cycle Life</td><td class="good">25K–500K+ cycles</td><td>10K–50K cycles</td></tr>
-<tr><td>Fire Rating</td><td class="good">Up to 4 hours</td><td class="poor">Not typically fire-rated</td></tr>
-<tr><td>Wind Load</td><td class="good">Engineered to spec, missile-rated</td><td>Available but fewer options</td></tr>
-<tr><td>Repair</td><td class="good">Individual slats replaceable</td><td>Whole panels must be replaced</td></tr>
-<tr><td>Residential Use</td><td class="poor">Uncommon — commercial aesthetic</td><td class="good">Standard residential door</td></tr>
-<tr><td>Cost</td><td>Higher — $2K-$15K+</td><td class="good">Lower — $800-$5K</td></tr>
-<tr><td>Noise</td><td class="mid">Louder (metal-on-metal)</td><td class="good">Quieter (nylon rollers)</td></tr>
-<tr><td>Appearance Options</td><td>Limited — industrial aesthetic</td><td class="good">Carriage, modern, traditional</td></tr>
+<tr><td>Opening size</td><td data-t="Rolling steel">Made in widths or heights from under 2 feet to over 60 feet (<a href="https://www.dasma.com/wp-content/uploads/2023/04/TDS2501.pdf" target="_blank" rel="noopener">DASMA data sheet 2501</a>)</td><td data-t="Sectional">Depends on the door model and its track</td></tr>
+<tr><td>Space above</td><td data-t="Rolling steel">Little. The door coils onto itself above the opening (<a href="https://www.dasma.com/wp-content/uploads/2023/04/TDS2501.pdf" target="_blank" rel="noopener">DASMA data sheet 2501</a>)</td><td data-t="Sectional">More. The door slides back under the ceiling on tracks</td></tr>
+<tr><td>Security</td><td data-t="Rolling steel">“High levels of security against forced entry” (<a href="https://www.dasma.com/wp-content/uploads/2023/04/TDS2501.pdf" target="_blank" rel="noopener">DASMA data sheet 2501</a>)</td><td data-t="Sectional">Depends on the door and its lock</td></tr>
+<tr><td>Insulation</td><td data-t="Rolling steel">Foam-filled slats. Cookson’s Thermiser Max has 7/8 inch of foam (<a href="https://www.cooksondoor.com/product/products/insulated-doors" target="_blank" rel="noopener">Cookson insulated doors</a>)</td><td data-t="Sectional">Can be thicker. The trade group’s worked example has 1 3/8 to 1 7/8 inches of foam (<a href="https://www.dasma.com/wp-content/uploads/2022/09/TDS163..pdf" target="_blank" rel="noopener">DASMA data sheet 163</a>)</td></tr>
+<tr><td>Cycles</td><td data-t="Rolling steel">Up to 50,000 for Cookson rolling doors (<a href="https://www.cooksondoor.com/product/products/rolling-doors" target="_blank" rel="noopener">Cookson rolling doors</a>), and 1,000,000 for one fast model (<a href="https://www.cooksondoor.com/product/products/high-performance-doors" target="_blank" rel="noopener">Cookson high-performance doors</a>)</td><td data-t="Sectional">Most garage door springs are designed for 10,000 (<a href="https://www.clopaydoor.com/blog/post/blog/2021/03/05/do-i-have-a-broken-garage-door-spring" target="_blank" rel="noopener">Clopay's guide to broken springs</a>)</td></tr>
+<tr><td>Fire rating</td><td data-t="Rolling steel">Available with ratings up to 4 hours (<a href="https://www.dasma.com/wp-content/uploads/2023/04/TDS2501.pdf" target="_blank" rel="noopener">DASMA data sheet 2501</a>)</td><td data-t="Sectional">Not a fire door unless it carries a fire door label</td></tr>
+<tr><td>Wind</td><td data-t="Rolling steel">Any size can be designed for building code wind loads (<a href="https://www.dasma.com/wp-content/uploads/2023/04/TDS2501.pdf" target="_blank" rel="noopener">DASMA data sheet 2501</a>)</td><td data-t="Sectional">Reinforced models are sold for high-wind areas (<a href="https://www.clopaydoor.com/common/garage-door-faq" target="_blank" rel="noopener">Clopay's garage door FAQ</a>)</td></tr>
+<tr><td>Repair</td><td data-t="Rolling steel">Slats hook together without fasteners (<a href="https://www.dasma.com/wp-content/uploads/2023/04/TDS2501.pdf" target="_blank" rel="noopener">DASMA data sheet 2501</a>)</td><td data-t="Sectional">Clopay sells replacement sections while it still makes the model (<a href="https://www.clopaydoor.com/common/garage-door-faq" target="_blank" rel="noopener">Clopay's garage door FAQ</a>)</td></tr>
+<tr><td>Where you see it</td><td data-t="Rolling steel">Mostly shops, warehouses and other commercial buildings</td><td data-t="Sectional">Most home garages, and many businesses</td></tr>
 </tbody>
 </table>
 
 <div class="callout">
-<h4>🏗️ When to Specify Rolling Steel</h4>
-<p>Choose rolling steel when: the opening exceeds 24' wide, ceiling/backroom space is limited, fire rating is required, security is paramount, high-cycle operation is expected (100+ cycles/day), or when individual slat replacement is important for maintenance. Choose sectional when: residential aesthetics matter, maximum insulation is needed, quiet operation is required, or budget is constrained.</p>
+<h4>🏗️ Which One Fits</h4>
+<p>Rolling steel is worth a look when the opening is very large, there's little room above it, the wall needs a fire-rated door, or the door runs all day. A sectional door is worth a look when you want a certain style for a home or thicker insulation. The price depends on the opening, so ask for a written price before any work begins.</p>
 </div>
 </div>
 <div class="divider"></div>
@@ -221,7 +228,7 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans Pro',sans-s
 <div class="section" id="applications">
 <div class="section-tag">05 / Use Cases</div>
 <div class="section-title">Applications & Configurations</div>
-<div class="section-desc">Rolling steel doors serve vastly different purposes depending on configuration. From fire containment to storefront security to self-storage — each application demands specific features.</div>
+<div class="section-desc">The same basic door does very different jobs. Pick one to see it.</div>
 
 <div class="canvas-wrap" style="height:440px">
 <canvas id="appCanvas"></canvas>
@@ -236,22 +243,22 @@ body{background:var(--bg);color:var(--text);font-family:'Source Sans Pro',sans-s
 
 <div class="readout">
 <div class="readout-item"><div class="readout-label">Application</div><div class="readout-value" id="appName">Warehouse Service Door</div></div>
-<div class="readout-item"><div class="readout-label">Typical Size</div><div class="readout-value" id="appSize">12'×12'</div></div>
-<div class="readout-item"><div class="readout-label">Key Feature</div><div class="readout-value" id="appFeature" style="color:var(--accent)">Durability</div></div>
+<div class="readout-item"><div class="readout-label">Where You See It</div><div class="readout-value" id="appPlace">Loading docks</div></div>
+<div class="readout-item"><div class="readout-label">Key Feature</div><div class="readout-value" id="appFeature" style="color:var(--accent)">Built for steady traffic</div></div>
 </div>
 
 <div class="info-grid">
-<div class="info-card"><h3>Warehouse / Loading Dock</h3><p>The most common application. Service doors at loading docks handle constant traffic from forklifts, trucks, and personnel. High-cycle springs and heavy-gauge slats (18-20ga) are standard. Motor operators with chain hoist backup for power failures. Dock seals around the perimeter for climate control. Sizes range from 8'×8' to 30'×30'+.</p></div>
-<div class="info-card"><h3>Fire-Rated Doors</h3><p>Required by building codes at openings in fire walls, fire barriers, and between building sections. Rated from 45 minutes to 4 hours. Feature fusible links that melt at ~165°F, releasing the door to close by gravity (no motor needed for fire closing). Include a governor to control descent speed. Annual drop testing required per NFPA 80.</p></div>
-<div class="info-card"><h3>Security Grilles</h3><p>Open-pattern curtains made from steel rods connected by links in straight or brick patterns. Provide security while maintaining visibility and airflow. Used in malls, pharmacies, banks, and storefronts. Available in aluminum for lighter-weight applications. Can be custom-etched with logos or decorative patterns.</p></div>
-<div class="info-card"><h3>Counter Shutters</h3><p>Small-scale rolling doors for service windows and counters. Used in concession stands, pharmacies, ticket booths, and pass-through openings. Typically operated by push-up, hand crank, or small motor. Available in steel or aluminum with optional locking bottom bar. Maximum sizes typically around 16'W × 8'H.</p></div>
-<div class="info-card"><h3>Self-Storage Units</h3><p>One of the highest-volume rolling door applications. Each unit gets a dedicated roll-up door — a single facility may have 500+ doors. Sheet doors (corrugated steel) dominate this market due to lower cost. Light-duty springs rated for lower cycles (the door opens maybe once a month). Standard sizes: 5'×5' to 12'×12'. Padlock-compatible latches are essential.</p></div>
-<div class="info-card"><h3>High-Performance / High-Speed</h3><p>Engineered for maximum cycle life (500K+ cycles) and fast operation (3× standard speed). Used in parking garages, distribution centers, and clean rooms. Feature advanced counterbalance systems, vibration isolators, and heavy-duty operators. Some models exceed 1 million cycles with proper maintenance. Opening speeds up to 24"/second vs standard 6-8"/sec.</p></div>
+<div class="info-card"><h3>Warehouse / Loading Dock</h3><p>Service doors here open and close for trucks, forklifts and people all day. They can be lifted by hand, by chain hoist, by crank or by an electric motor.<span class="src">Source: <a href="https://www.dasma.com/wp-content/uploads/2023/04/TDS2501.pdf" target="_blank" rel="noopener">DASMA data sheet 2501</a>.</span></p></div>
+<div class="info-card"><h3>Fire-Rated Doors</h3><p>These close off an opening in a fire-rated wall to slow the spread of fire and smoke. Cookson sells them rated for 45 minutes, 90 minutes, three hours or four hours. A fusible link (two pieces of metal held by solder that melts at a low temperature) or a detector sets the door off. On many models it then closes by gravity, and a governor controls the speed.<span class="src">Source: <a href="https://www.cooksondoor.com/product/products/fire-products" target="_blank" rel="noopener">Cookson fire doors</a>, <a href="https://www.dasma.com/wp-content/uploads/2021/02/TDS258.pdf" target="_blank" rel="noopener">DASMA data sheet 258</a>, <a href="https://www.dasma.com/wp-content/uploads/pubs/TechDataSheets/RollingDoor/TDS277.pdf" target="_blank" rel="noopener">DASMA data sheet 277</a>.</span></p></div>
+<div class="info-card"><h3>Security Grilles</h3><p>An open curtain of linked rods and tubes, in a straight or brick pattern. It secures the opening while light, air and a view of the shop still come through. You see them on storefronts, in malls and in parking garages.<span class="src">Source: <a href="https://www.clopaydoor.com/commercial-door-products/commercial-grilles" target="_blank" rel="noopener">Clopay rolling grilles</a>, <a href="https://www.dasma.com/wp-content/uploads/pubs/TechDataSheets/RollingDoor/TDS277.pdf" target="_blank" rel="noopener">DASMA data sheet 277</a>.</span></p></div>
+<div class="info-card"><h3>Counter Shutters</h3><p>Small rolling doors that close on a counter, such as a pharmacy window, a ticket booth or a cafeteria line. They work by push-up, hand crank or motor.<span class="src">Source: <a href="https://www.clopaydoor.com/commercial-door-products/counter-doors" target="_blank" rel="noopener">Clopay counter doors</a>, <a href="https://www.dasma.com/wp-content/uploads/pubs/TechDataSheets/RollingDoor/TDS277.pdf" target="_blank" rel="noopener">DASMA data sheet 277</a>.</span></p></div>
+<div class="info-card"><h3>Self-Storage Units</h3><p>Many of these are sheet doors: a curtain made of corrugated metal panels instead of separate slats. The latch slides into the guide and takes a padlock.<span class="src">Source: <a href="https://www.dasma.com/wp-content/uploads/2024/03/TDS283.pdf" target="_blank" rel="noopener">DASMA data sheet 283</a>.</span></p></div>
+<div class="info-card"><h3>High-Speed Doors</h3><p>Made for openings that rarely stop moving. Cookson's Extreme 300 opens at up to 24 inches per second and is built for 300,000 cycles. Cookson puts a standard coiling door at 8 inches per second.<span class="src">Source: <a href="https://www.cooksondoor.com/product/products/high-performance-doors" target="_blank" rel="noopener">Cookson high-performance doors</a>, <a href="https://www.cooksondoor.com/product/products/insulated-doors" target="_blank" rel="noopener">Cookson insulated doors</a>.</span></p></div>
 </div>
 
 <div class="warning-box">
-<h4>⚠ Fire Door Testing Requirement</h4>
-<p>NFPA 80 requires annual drop testing of all fire-rated rolling doors. This means disconnecting the motor, activating the fusible link or release mechanism, and verifying the door closes fully by gravity at a controlled speed. Failure to test annually can void insurance coverage and violate fire code. Many building owners don't know this requirement exists until an inspection or — worse — an actual fire where the door fails to close.</p>
+<h4>⚠ Fire Doors Need a Test Every Year</h4>
+<p>NFPA 80, the national standard for fire doors, calls for an inspection and a drop test at least once a year, done by a trained rolling steel fire door technician. The door has to close all the way and rest on the floor, at an average of 6 to 24 inches per second. The technician then resets it and tests it again. This covers every fire door, even one that stays closed. If you own the building, ask to see the last test record.<span class="src">Source: <a href="https://www.dasma.com/wp-content/uploads/2026/01/TDS271.pdf" target="_blank" rel="noopener">DASMA data sheet 271</a>.</span></p>
 </div>
 </div>
 
@@ -287,7 +294,8 @@ function drawAnatomy(){
 
   if(anatomyView===0){
     // Full side-view cross-section
-    const wallL=w*0.15,wallR=w*0.85,wallTop=h*0.12,floorY=h*0.88;
+    const narrow=w<600; // on a phone the door moves left so its labels fit beside it
+    const wallL=narrow?34:w*0.15,wallR=narrow?w*0.5:w*0.85,wallTop=h*0.12,floorY=h*0.88;
     const guideW=12;
     const openW=wallR-wallL;
 
@@ -341,14 +349,14 @@ function drawAnatomy(){
     ctx.fillStyle='#333';ctx.fillRect(wallL+8,bbY+12,openW-16,5);
 
     // Labels
-    ctx.fillStyle='#ccc';ctx.font='bold 11px "JetBrains Mono"';ctx.textAlign='left';
+    ctx.fillStyle='#ccc';ctx.font='bold 13px "JetBrains Mono"';ctx.textAlign='left';
     const labels=[
       {x:wallR+18,y:hoodY+15,text:'HOOD',line:[wallR+10,hoodY+15]},
       {x:wallR+18,y:barrelCY,text:'BARREL + SPRING',line:[wallR+10,barrelCY]},
-      {x:wallR+18,y:curtainTop+40,text:'CURTAIN (SLATS)',line:[wallR-guideW+4,curtainTop+40]},
+      {x:wallR+18,y:curtainTop+40,text:'CURTAIN',line:[wallR-guideW+4,curtainTop+40]},
       {x:wallR+18,y:(curtainTop+floorY)/2,text:'GUIDES',line:[wallR-2,floorY/2+curtainTop/2]},
       {x:wallR+18,y:bbY+5,text:'BOTTOM BAR',line:[wallR-guideW+4,bbY+5]},
-      {x:wallR+18,y:bbY+18,text:'ASTRAGAL (SEAL)',line:[wallR-guideW+4,bbY+18]},
+      {x:wallR+18,y:bbY+24,text:'FLOOR SEAL',line:[wallR-guideW+4,bbY+18]},
     ];
     labels.forEach(l=>{
       ctx.fillStyle='#bbb';ctx.fillText(l.text,l.x,l.y+4);
@@ -357,8 +365,8 @@ function drawAnatomy(){
     });
 
     // Title
-    ctx.fillStyle='#888';ctx.font='10px "JetBrains Mono"';ctx.textAlign='center';
-    ctx.fillText('ROLLING STEEL DOOR — FRONT CROSS-SECTION',(wallL+wallR)/2,h-8);
+    ctx.fillStyle='#aaa';ctx.font='13px "JetBrains Mono"';ctx.textAlign='center';
+    ctx.fillText('ROLLING STEEL DOOR, FRONT VIEW',w/2,h-14);
 
   } else if(anatomyView===1){
     // Curtain detail - zoomed slat interlocking
@@ -391,11 +399,12 @@ function drawAnatomy(){
       ctx.fillRect(cx+slatW/2-2,sy+5,4,20);
     }
     // Labels
-    ctx.fillStyle='#ccc';ctx.font='10px "JetBrains Mono"';ctx.textAlign='left';
-    ctx.fillText('INTERLOCK PROFILE',cx+w*0.28,startY+60);
+    ctx.fillStyle='#ccc';ctx.font='13px "JetBrains Mono"';ctx.textAlign='left';
+    ctx.fillText('INTERLOCK',cx+w*0.28,startY+60);
     ctx.fillText('END LOCKS',cx+w*0.28,startY+120);
-    ctx.fillStyle='#888';ctx.fillText('(prevent lateral',cx+w*0.28,startY+135);
-    ctx.fillText(' separation)',cx+w*0.28,startY+150);
+    ctx.fillStyle='#aaa';ctx.fillText('(stop slats',cx+w*0.28,startY+138);
+    ctx.fillText('sliding',cx+w*0.28,startY+156);
+    ctx.fillText('sideways)',cx+w*0.28,startY+174);
 
   } else {
     // Barrel detail
@@ -432,12 +441,12 @@ function drawAnatomy(){
     ctx.fillRect(cx+br+5,cy-8,25,16);
 
     // Labels
-    ctx.fillStyle='#ccc';ctx.font='10px "JetBrains Mono"';ctx.textAlign='center';
-    ctx.fillText('TORSION SPRING',cx,cy+br+30);
-    ctx.fillText('(inside barrel)',cx,cy+br+45);
-    ctx.fillText('COILED CURTAIN',cx,cy-br-20);
-    ctx.fillText('BRACKET',cx-br-18,cy+30);
-    ctx.fillText('BRACKET',cx+br+18,cy+30);
+    ctx.fillStyle='#ccc';ctx.font='13px "JetBrains Mono"';ctx.textAlign='center';
+    ctx.fillText('TORSION SPRING',cx,cy+br+48);
+    ctx.fillText('(inside barrel)',cx,cy+br+66);
+    ctx.fillText('COILED CURTAIN',cx,cy-br-36);
+    ctx.fillText('BRACKET',cx-br-58,cy+30);
+    ctx.fillText('BRACKET',cx+br+58,cy+30);
   }
 }
 drawAnatomy();
@@ -523,10 +532,9 @@ function drawCoiling(){
   // Update readouts
   const pct=Math.round(coilPos*100);
   document.getElementById('coilPos').innerHTML=(pct===0?'Open':pct===100?'Closed':pct+'%')+'<span class="readout-unit"> ('+(100-pct)+'% open)</span>';
-  document.getElementById('coilSpring').textContent=pct>75?'High':pct>40?'Medium':'Low';
-  document.getElementById('coilSpring').style.color=pct>75?'var(--danger)':pct>40?'var(--warn)':'var(--success)';
-  document.getElementById('coilWraps').textContent=wraps;
-  document.getElementById('coilOp').textContent=coilDir<0?'OPENING ↑':coilDir>0?'CLOSING ↓':'IDLE';
+  document.getElementById('coilSpring').textContent=pct>75?'High':pct>40?'Medium':'Lower';
+  document.getElementById('coilSpring').style.color=pct>75?'var(--danger)':pct>40?'var(--warn)':'var(--text)';
+  document.getElementById('coilOp').textContent=coilDir<0?'Opening ↑':coilDir>0?'Closing ↓':'Stopped';
   document.getElementById('coilOp').style.color=coilDir!==0?'var(--accent)':'var(--text2)';
 }
 drawCoiling();
@@ -537,11 +545,11 @@ function coilStop(){coilDir=0}
 // ═══ SECTION 3: SLAT TYPES ═══
 let slatType=0;
 const slatTypes=[
-  {name:'Flat Slat',r:'R-0',wind:'Standard',vis:'None',desc:'Standard roll-formed flat profile. Economical, good security.'},
-  {name:'Curved Slat',r:'R-0',wind:'Enhanced',vis:'None',desc:'Curved profile adds strength. Better wind load resistance.'},
-  {name:'Insulated (Foam-Filled)',r:'R-7 to R-10',wind:'Standard',vis:'None',desc:'Polyurethane injected between steel skins for thermal performance.'},
-  {name:'Perforated Slat',r:'R-0',wind:'Reduced',vis:'Partial (~20%)',desc:'Punched holes allow airflow and limited visibility while maintaining security.'},
-  {name:'Grille (Rods & Links)',r:'R-0',wind:'None',vis:'Full (~80%)',desc:'Open pattern of steel rods and links. Maximum visibility and ventilation.'}
+  {name:'Flat Slat',ins:'None',air:'None',vis:'No',desc:'A solid slat with a flat face.'},
+  {name:'Curved Slat',ins:'None',air:'None',vis:'No',desc:'A solid slat with a curved face.'},
+  {name:'Insulated (Foam-Filled)',ins:'Foam core',air:'None',vis:'No',desc:'Two layers of metal with foam between them, to slow heat and sound.'},
+  {name:'Perforated Slat',ins:'None',air:'Some',vis:'Partly',desc:'Small holes let air through and let you see in, while the opening stays secured.'},
+  {name:'Grille (Rods & Links)',ins:'None',air:'Open',vis:'Yes',desc:'Linked rods instead of slats. Light and air pass through.'}
 ];
 const slatC=document.getElementById('slatCanvas');const slatCtx=slatC.getContext('2d');
 
@@ -551,7 +559,8 @@ function drawSlats(){
   ctx.clearRect(0,0,w,h);ctx.fillStyle='#0e1118';ctx.fillRect(0,0,w,h);
   const st=slatTypes[slatType];
 
-  const cx=w*0.35,startY=h*0.08,slatW=w*0.45,slatH=38,gap=4;
+  const narrow=w<700; // on a phone the words go under the drawing instead of beside it
+  const cx=narrow?w*0.5:w*0.35,startY=h*0.08,slatW=narrow?w*0.86:w*0.45,slatH=38,gap=4;
 
   // Title
   ctx.fillStyle='#ccc';ctx.font='bold 13px "Oswald"';ctx.textAlign='center';
@@ -600,44 +609,38 @@ function drawSlats(){
       }
     } else {
       // Grille — rods and links
-      if(i%2===0){
-        // Horizontal rod
-        ctx.fillStyle='#8a8f9a';ctx.fillRect(cx-slatW/2,sy+15,slatW,6);
+      // Every rod is full width, and each link reaches from one rod to the next
+      const pitch=slatH+gap,linkSpacing=30;
+      if(i<7){
+        ctx.fillStyle='#7a7f8a';
+        for(let x=(i%2===0?8:8+linkSpacing/2);x<slatW-5;x+=linkSpacing)ctx.fillRect(cx-slatW/2+x,sy+18,5,pitch);
       }
-      // Vertical links
-      const linkSpacing=30;
-      const offset=i%2===0?0:linkSpacing/2;
-      ctx.fillStyle='#7a7f8a';
-      for(let j=0;j<Math.floor(slatW/linkSpacing)+1;j++){
-        ctx.fillRect(cx-slatW/2+offset+j*linkSpacing,sy,5,slatH);
-      }
+      ctx.fillStyle='#8a8f9a';ctx.fillRect(cx-slatW/2,sy+15,slatW,6);
     }
   }
 
   // Description panel
-  const descX=cx+slatW/2+30;
-  ctx.fillStyle='#ccc';ctx.font='11px "JetBrains Mono"';ctx.textAlign='left';
-  ctx.fillText('PROFILE: '+st.name,descX,startY+40);
-  ctx.fillStyle='#888';ctx.font='10px "Source Sans Pro"';
-  // Word wrap description
-  const words=st.desc.split(' ');let line='',ly=startY+65;
-  words.forEach(word=>{
-    if(ctx.measureText(line+word).width>w-descX-20){ctx.fillText(line,descX,ly);ly+=16;line=word+' '}
-    else line+=word+' ';
-  });
-  ctx.fillText(line,descX,ly);
-
-  // Specs
-  ly+=30;
-  ctx.fillStyle='#aaa';ctx.font='10px "JetBrains Mono"';
-  ctx.fillText('R-VALUE: '+st.r,descX,ly);ly+=18;
-  ctx.fillText('WIND: '+st.wind,descX,ly);ly+=18;
-  ctx.fillText('VISIBILITY: '+st.vis,descX,ly);
+  const descEl=document.getElementById('slatDesc');
+  descEl.style.display=narrow?'block':'none';
+  if(descEl.textContent!==st.desc)descEl.textContent=st.desc;
+  if(!narrow){
+    const descX=cx+slatW/2+30;
+    ctx.fillStyle='#ccc';ctx.font='14px "JetBrains Mono"';ctx.textAlign='left';
+    ctx.fillText(st.name,descX,startY+40);
+    ctx.fillStyle='#aaa';ctx.font='16px "Source Sans Pro"';
+    // Word wrap description
+    const words=st.desc.split(' ');let line='',ly=startY+68;
+    words.forEach(word=>{
+      if(ctx.measureText(line+word).width>w-descX-20){ctx.fillText(line,descX,ly);ly+=22;line=word+' '}
+      else line+=word+' ';
+    });
+    ctx.fillText(line,descX,ly);
+  }
 
   // Update readouts
   document.getElementById('slatProfile').textContent=st.name;
-  document.getElementById('slatR').textContent=st.r;
-  document.getElementById('slatWind').textContent=st.wind;
+  document.getElementById('slatR').textContent=st.ins;
+  document.getElementById('slatAir').textContent=st.air;
   document.getElementById('slatVis').textContent=st.vis;
 }
 drawSlats();
@@ -646,11 +649,11 @@ function setSlatType(t){slatType=t;document.querySelectorAll('#slat-types .ctrl-
 // ═══ SECTION 5: APPLICATIONS ═══
 let appType=0;
 const apps=[
-  {name:'Warehouse Service Door',size:"12'×12'",feat:'Durability',color:'#6a6a75'},
-  {name:'Fire-Rated Door',size:"10'×10'",feat:'Fire Containment',color:'#ef4444'},
-  {name:'Security Grille',size:"15'×8'",feat:'Visibility + Security',color:'#60a5fa'},
-  {name:'Counter Shutter',size:"8'×4'",feat:'Compact Footprint',color:'#f59e0b'},
-  {name:'Self-Storage Unit',size:"10'×8'",feat:'Low Cost / High Volume',color:'#22c55e'}
+  {name:'Warehouse Service Door',place:'Loading docks',feat:'Built for steady traffic',color:'#a9aebd'},
+  {name:'Fire-Rated Door',place:'Fire-rated walls',feat:'Closes itself in a fire',color:'#ef4444'},
+  {name:'Security Grille',place:'Storefronts, malls',feat:'Secure, but see-through',color:'#60a5fa'},
+  {name:'Counter Shutter',place:'Service windows',feat:'Small enough for a counter',color:'#f59e0b'},
+  {name:'Self-Storage Unit',place:'Storage facilities',feat:'Takes a padlock',color:'#22c55e'}
 ];
 const appC=document.getElementById('appCanvas');const appCtx=appC.getContext('2d');
 
@@ -678,7 +681,7 @@ function drawApp(){
     ctx.fillStyle='#5a5a60';ctx.fillRect(dx,floorY-12,dw,12);
     // Forklift hint
     ctx.fillStyle='#f97316';ctx.fillRect(w*0.7,floorY-25,30,25);ctx.fillRect(w*0.68,floorY-40,8,40);
-    ctx.fillStyle='#888';ctx.font='9px "JetBrains Mono"';ctx.textAlign='center';
+    ctx.fillStyle='#aaa';ctx.font='13px "JetBrains Mono"';ctx.textAlign='center';
     ctx.fillText('LOADING DOCK',cx,h*0.14);
 
   } else if(appType===1){
@@ -692,13 +695,13 @@ function drawApp(){
       ctx.fillRect(dx,dy+i*10,dw,9);
     }
     // Fire rating badge
-    ctx.fillStyle='rgba(239,68,68,0.15)';ctx.fillRect(dx+dw/2-50,dy+dh/2-18,100,36);
+    ctx.fillStyle='rgba(8,9,12,0.85)';ctx.fillRect(dx+dw/2-50,dy+dh/2-18,100,36);
     ctx.strokeStyle='#ef4444';ctx.lineWidth=2;ctx.strokeRect(dx+dw/2-50,dy+dh/2-18,100,36);
     ctx.fillStyle='#ef4444';ctx.font='bold 14px "Oswald"';ctx.textAlign='center';
-    ctx.fillText('3-HOUR RATED',dx+dw/2,dy+dh/2+5);
+    ctx.fillText('FIRE-RATED',dx+dw/2,dy+dh/2+5);
     // Fusible link
     ctx.fillStyle='#ff6644';ctx.beginPath();ctx.arc(dx+dw-20,dy-4,6,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#ccc';ctx.font='8px "JetBrains Mono"';ctx.fillText('FUSIBLE LINK',dx+dw-20,dy-16);
+    ctx.fillStyle='#ccc';ctx.font='13px "JetBrains Mono"';ctx.fillText('FUSIBLE LINK',dx+dw-20,dy-18);
 
   } else if(appType===2){
     // Security grille (mall)
@@ -715,7 +718,7 @@ function drawApp(){
     }
     // Store interior visible behind
     ctx.fillStyle='rgba(255,200,100,0.08)';ctx.fillRect(dx,dy,dw,dh);
-    ctx.fillStyle='#888';ctx.font='9px "JetBrains Mono"';ctx.textAlign='center';
+    ctx.fillStyle='#aaa';ctx.font='13px "JetBrains Mono"';ctx.textAlign='center';
     ctx.fillText('RETAIL STOREFRONT',cx,h*0.14);
 
   } else if(appType===3){
@@ -732,7 +735,7 @@ function drawApp(){
       ctx.fillStyle=i%2===0?'#8a8f9a':'#7d828c';
       ctx.fillRect(dx,dy+i*8,dw,7);
     }
-    ctx.fillStyle='#888';ctx.font='9px "JetBrains Mono"';ctx.textAlign='center';
+    ctx.fillStyle='#aaa';ctx.font='13px "JetBrains Mono"';ctx.textAlign='center';
     ctx.fillText('CONCESSION / SERVICE WINDOW',cx,h*0.14);
 
   } else {
@@ -740,7 +743,7 @@ function drawApp(){
     ctx.fillStyle='#2a2d38';ctx.fillRect(w*0.02,h*0.1,w*0.96,floorY-h*0.1);
     ctx.fillStyle='#222530';ctx.fillRect(w*0.02,floorY,w*0.96,h-floorY);
     // Row of small units
-    const unitW=w*0.18,unitH=(floorY-h*0.2)*0.9;
+    const unitW=(w*0.88-32)/5,unitH=(floorY-h*0.2)*0.9;
     for(let i=0;i<5;i++){
       const ux=w*0.06+i*(unitW+8),uy=h*0.2;
       ctx.fillStyle='#3a3d48';ctx.fillRect(ux-3,uy-3,unitW+6,unitH+6);
@@ -759,19 +762,19 @@ function drawApp(){
         ctx.beginPath();ctx.arc(ux+unitW/2,uy+unitH-10,5,Math.PI,0);ctx.stroke();
       }
     }
-    ctx.fillStyle='#888';ctx.font='9px "JetBrains Mono"';ctx.textAlign='center';
+    ctx.fillStyle='#aaa';ctx.font='13px "JetBrains Mono"';ctx.textAlign='center';
     ctx.fillText('SELF-STORAGE FACILITY',cx,h*0.14);
-    ctx.fillStyle='#22c55e';ctx.font='8px "JetBrains Mono"';
-    ctx.fillText('▲ UNIT OPEN',w*0.06+2*(unitW+8)+unitW/2,floorY+15);
+    ctx.fillStyle='#22c55e';ctx.font='13px "JetBrains Mono"';
+    ctx.fillText('▲ UNLOCKED',w*0.06+2*(unitW+8)+unitW/2,floorY+15);
   }
 
   // App label
-  ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(12,h-32,200,22);
-  ctx.fillStyle=app.color;ctx.font='bold 11px "JetBrains Mono"';ctx.textAlign='left';
+  ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(12,h-34,206,24);
+  ctx.fillStyle=app.color;ctx.font='bold 13px "JetBrains Mono"';ctx.textAlign='left';
   ctx.fillText(app.name.toUpperCase(),18,h-17);
 
   document.getElementById('appName').textContent=app.name;
-  document.getElementById('appSize').textContent=app.size;
+  document.getElementById('appPlace').textContent=app.place;
   document.getElementById('appFeature').textContent=app.feat;
   document.getElementById('appFeature').style.color=app.color;
 }

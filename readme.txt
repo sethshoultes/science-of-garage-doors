@@ -69,6 +69,7 @@ Yes. The plugin checks GitHub Releases for new versions and supports one-click u
 
 = 1.0.2 =
 * Springs page: only figures with a source, plain words for the risks, and it fits a phone.
+* Garage doors and rolling steel pages: only figures with a source, spring safety first in the troubleshooting answers, and both fit a phone.
 
 = 1.0.0 =
 * Initial release with six interactive presentations
